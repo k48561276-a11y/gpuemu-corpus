@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The `Documentation` project URL in `pyproject.toml` points to this repository's README instead of the old documentation host (the corpus has no separate docs site; gpuemu's docs are at https://skelf-labs.github.io/gpuemu/).
+
 ### Added
 
 - Analysis tables report 95% confidence intervals with `--ci` (Wilson per op, cluster bootstrap across ops) (#26).

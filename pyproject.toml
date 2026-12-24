@@ -35,7 +35,7 @@ ptx = [
 
 [project.urls]
 Homepage = "https://github.com/skelf-labs/gpuemu-corpus"
-Documentation = "https://docs.skelfresearch.com/gpuemu"
+Documentation = "https://github.com/skelf-labs/gpuemu-corpus#readme"
 Research = "https://arxiv.org/abs/2606.20128"
 gpuemu = "https://github.com/skelf-labs/gpuemu"
 
