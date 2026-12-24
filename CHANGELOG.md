@@ -7,20 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
 ### Changed
 
 - The `Documentation` project URL in `pyproject.toml` points to the docs site, https://skelf-labs.github.io/gpuemu-corpus/, instead of the old documentation host.
-- CITATION.cff gains `date-released` (v0.1.1) and `url` (the docs site); the README ends with a "More from Skelf Labs" section.
+- CITATION.cff gains `date-released` (v0.1.1) and `url` (the docs site); the README ends with a "More from Skelf Labs" section and links the integrations and the contributor track near the top.
 
 ### Added
 
 - Docs site at https://skelf-labs.github.io/gpuemu-corpus/ (MkDocs Material, `documentation/`, deployed by `.github/workflows/docs.yml`; `mkdocs build --strict` on every pull request): the README, driver contract, KernelBench export, claims ledger and changelog, plus an API reference for `gpuemu_corpus` generated with mkdocstrings.
-- Analysis tables report 95% confidence intervals with `--ci` (Wilson per op, cluster bootstrap across ops) (#26).
-- Export the corpus as KernelBench-format problems, so other harnesses can score their oracles on it: `python -m gpuemu_corpus.export kernelbench`, extra `kernelbench`, [`docs/kernelbench.md`](docs/kernelbench.md) (#37).
+- Analysis tables report 95% confidence intervals with `--ci` (Wilson per op, cluster bootstrap across ops); the default output is unchanged (#26; [#36](https://github.com/skelf-labs/gpuemu-corpus/pull/36), thanks @atirupati7).
+- Export the corpus as KernelBench-format problems, so other harnesses can score their oracles on it: `python -m gpuemu_corpus.export kernelbench`, extra `kernelbench`, [`docs/kernelbench.md`](docs/kernelbench.md) (#37). The `kernelbench` extra installs torch on Python 3.11+ only (torch's `filelock` dependency has no fixed release for 3.10); the lock has `filelock` 4.7.0.
 
 ### Fixed
 
-- The local oracle compares NaN and Inf with the reference element-wise, as gpuemu's validator does since gpuemu#93.
+- The local oracle compares NaN and Inf with the reference element-wise, as gpuemu's validator does since gpuemu#93: paired NaNs and equal signed infinities count as exact, and a mismatch still counts once (#38; [#40](https://github.com/skelf-labs/gpuemu-corpus/pull/40), thanks @k48561276-a11y).
 
 ## [0.1.1] - 2026-12-24
 
@@ -58,6 +60,7 @@ First tagged release.
 - A CPU-only test suite, `uv.lock`-pinned dependencies, `CITATION.cff` and
   `SECURITY.md`.
 
-[Unreleased]: https://github.com/skelf-labs/gpuemu-corpus/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/skelf-labs/gpuemu-corpus/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/skelf-labs/gpuemu-corpus/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/skelf-labs/gpuemu-corpus/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/skelf-labs/gpuemu-corpus/releases/tag/v0.1.0
