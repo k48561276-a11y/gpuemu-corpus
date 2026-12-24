@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- NumPy `log_softmax` control and `log_softmax_llm_buggy`, where taking the log after softmax can yield `-inf` (#25).
+
 ### Fixed
 
 - `relu_triton` propagates NaN like its reference (it returned 0). Elementwise controls are checked on NaN and Inf inputs (#24).
