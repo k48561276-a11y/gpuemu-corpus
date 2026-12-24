@@ -128,11 +128,17 @@ def _ulp(o: np.ndarray, r: np.ndarray, dtype: np.dtype) -> np.ndarray:
 
 def error_stats(o: np.ndarray, r: np.ndarray, dtype: np.dtype, tol: float) -> dict:
     of, rf = o.astype(np.float64).ravel(), r.astype(np.float64).ravel()
-    abs_err = np.abs(of - rf)
-    abs_err = np.where(np.isfinite(abs_err), abs_err, np.inf)
+    # Mirror classify_pair (propagate): avoid subtracting matching infinities
+    # or NaNs. A non-finite mismatch gets the maximum error in each metric.
+    finite = np.isfinite(of) & np.isfinite(rf)
+    match = ~finite & ((of == rf) | (np.isnan(of) & np.isnan(rf)))
+    abs_err = np.where(match, 0.0, np.inf)
+    np.subtract(of, rf, out=abs_err, where=finite)
+    np.abs(abs_err, out=abs_err)
     nz = rf != 0.0
-    rel = np.abs(of[nz] - rf[nz]) / np.abs(rf[nz]) if np.any(nz) else np.array([0.0])
+    rel = np.divide(abs_err, np.abs(rf), out=abs_err.copy(), where=finite & nz)[nz]
     ulp = _ulp(o, r, dtype).ravel()
+    ulp[match] = 0
     finite_abs = abs_err[np.isfinite(abs_err)]
 
     def pct(p):
@@ -158,11 +164,10 @@ def compare(output: np.ndarray, reference: np.ndarray, tol: float) -> dict:
                 "max_abs_err": float("inf"), "max_rel_err": float("inf"),
                 "max_ulp": None, "error_stats": None}
     stats = error_stats(output, reference, output.dtype, tol)
-    of = output.astype(np.float64)
     failure_kind = None
-    if np.any(np.isnan(of)):
+    if np.any(np.isnan(output) & ~np.isnan(reference)):
         failure_kind = "nan"
-    elif np.any(np.isinf(of)):
+    elif np.any(np.isinf(output) & (output != reference)):
         failure_kind = "inf"
     elif stats["num_exceeding"] > 0:
         failure_kind = "tolerance"

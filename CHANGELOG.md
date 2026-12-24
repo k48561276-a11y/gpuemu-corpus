@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Analysis tables report 95% confidence intervals with `--ci` (Wilson per op, cluster bootstrap across ops) (#26).
 - Export the corpus as KernelBench-format problems, so other harnesses can score their oracles on it: `python -m gpuemu_corpus.export kernelbench`, extra `kernelbench`, [`docs/kernelbench.md`](docs/kernelbench.md) (#37).
 
+### Fixed
+
+- The local oracle compares NaN and Inf with the reference element-wise, as gpuemu's validator does since gpuemu#93.
+
 ## [0.1.1] - 2026-12-24
 
 ### Fixed
