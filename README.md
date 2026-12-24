@@ -12,6 +12,8 @@ scripts, and the receipts for the published numbers. It is the companion dataset
 [gpuemu](https://github.com/skelf-labs/gpuemu), a public release from
 [Skelf Labs](https://github.com/skelf-labs).
 
+**Integrations:** [gpuemu](https://github.com/skelf-labs/gpuemu) (CI re-runs its CPU verdicts on every push); a KernelBench-format export is open as [#37](https://github.com/skelf-labs/gpuemu-corpus/issues/37). **Contribute:** [GPU kernel engineer](https://github.com/orgs/skelf-labs/discussions/18) or [research and evaluation engineer](https://github.com/orgs/skelf-labs/discussions/23) track · [good first issues](https://github.com/skelf-labs/gpuemu-corpus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
+
 ## Headline result
 
 The one-shape `allclose` check that kernel benchmarks use passes **all 10 buggy kernels**.
