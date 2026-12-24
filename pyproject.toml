@@ -34,9 +34,10 @@ ptx = [
 ]
 # `python -m gpuemu_corpus.export kernelbench` writes files without torch;
 # loading them (tests/test_export_kernelbench.py, KernelBench itself) needs
-# torch. The lock resolves the CPU build (see [tool.uv.sources]).
+# torch. The lock resolves the CPU build (see [tool.uv.sources]). Python 3.11+
+# only: torch's filelock dependency has no fixed release for 3.10.
 kernelbench = [
-    "torch>=2.2",
+    "torch>=2.2; python_version >= '3.11'",
 ]
 
 [project.urls]

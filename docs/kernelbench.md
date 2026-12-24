@@ -18,7 +18,7 @@ python -m gpuemu_corpus.export kernelbench --out kb-export --ops softmax,softmax
 ```
 
 Writing needs neither torch nor a GPU; loading the files needs torch (the
-`kernelbench` extra pins nothing beyond `torch>=2.2`).
+`kernelbench` extra adds `torch>=2.2` on Python 3.11+).
 
 ```
 kb-export/
