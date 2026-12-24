@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Analysis tables report 95% confidence intervals with `--ci` (Wilson per op, cluster bootstrap across ops) (#26).
+
 ## [0.1.1] - 2026-12-24
 
 ### Fixed
