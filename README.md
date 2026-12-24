@@ -65,7 +65,8 @@ How it maps to the four papers:
 | `scripts/` | `check_receipts.py` (compare a fresh run with a receipt), `replay_from_b2.py` and `run_p4_cross_gpu.py` (need the private harness, see below), `vendor_corpus.py` (maintainers only). |
 | `tests/` | Corpus shape, local-oracle run, receipt consistency, and the contract check. |
 | `docs/CONTRACT.md` | Driver flags and defaults, environment variables, exit codes, output schemas, `meta.json` fields. |
-| `pyproject.toml`, `uv.lock` | Package metadata and locked dependencies (extras `dev`, `ptx`). |
+| `docs/kernelbench.md` | The corpus as KernelBench (problem, solution) pairs: `python -m gpuemu_corpus.export kernelbench`. |
+| `pyproject.toml`, `uv.lock` | Package metadata and locked dependencies (extras `dev`, `ptx`, `kernelbench`). |
 | `CLAIMS.md`, `CITATION.cff`, `SECURITY.md` | Claim ledger, citation, vulnerability reporting. |
 
 The corpus is the canonical source for the four gpuemu preprints:
@@ -143,6 +144,14 @@ python3 drivers/p1_llm_kernels.py --run-id my-p1-daemon --out data/my-p1-daemon 
 
 `drivers/p3_strategies.py` and `drivers/p4_artifacts.py` take the same
 `--run-id`, `--out` and `--kernels` arguments; P4 needs a CUDA GPU.
+
+## Use it from another harness
+
+`python -m gpuemu_corpus.export kernelbench --out DIR` writes every op as a
+KernelBench (problem, solution) pair with a manifest marking controls and bugs,
+so KernelBench and harnesses that share its format can score their own
+correctness check on the corpus. Writing the files needs no GPU; running the
+Triton kernels does. See [`docs/kernelbench.md`](docs/kernelbench.md).
 
 ## Development and held-out items
 

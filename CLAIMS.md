@@ -34,6 +34,15 @@ Last checked: 2026-12-17.
 | gelu, leaky_relu, silu bugs 29/30, 29/30, 30/30; 7 Triton controls 0/210 | `results/cpu-ptx/summary.json` | `--oracle ptx --dtypes float32` | as above | as above, 6 cores |
 | A default-path run (no `--corpus`) reproduces `cpu-local` with 0 mismatches | `scripts/check_receipts.py` output | `python drivers/p1_llm_kernels.py ... --kernels softmax,softmax_llm_buggy,layernorm,matmul` then `check_receipts.py` | `e8e5a22` | i9-12950HX |
 
+## KernelBench export (plumbing only)
+
+No KernelBench run on a GPU has been made with the export; the rows below are what CI checks on a CPU.
+
+| Claim | Evidence | Command | Commit | Hardware |
+|---|---|---|---|---|
+| Every op exports; each exported `Model` returns exactly its `ref_fp64.py` output | `tests/test_export_kernelbench.py` | `uv sync --extra dev --extra kernelbench && pytest tests/test_export_kernelbench.py` | every commit (CI `kernelbench-export` job) | CI `ubuntu-latest`, torch CPU |
+| Under KernelBench's fp32 rule (atol = rtol = 1e-4) on the exported inputs, the 3 numpy controls pass and `softmax_llm_buggy` fails | same test | as above | as above | as above |
+
 ## P2, P3, P4
 
 | Claim | Evidence | Run | Hardware |

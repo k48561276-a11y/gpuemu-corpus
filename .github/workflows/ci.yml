@@ -41,6 +41,21 @@ jobs:
       - name: Run CPU test suite
         run: uv run --locked --no-sync pytest -v
 
+  # The KernelBench export loaded the way KernelBench loads it, with CPU-only
+  # torch (the lock resolves torch from the PyTorch CPU index).
+  kernelbench-export:
+    name: kernelbench export (torch CPU)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install dependencies (locked, with torch CPU)
+        run: uv sync --locked --extra dev --extra kernelbench --python 3.12
+      - name: Export and load every op
+        run: uv run --locked --no-sync pytest -v -rs tests/test_export_kernelbench.py
+
   # Re-runs the CPU receipts in results/cpu-local and results/cpu-ptx from
   # scratch and fails if any op's verdict or failed/total count differs.
   reproduce-cpu:

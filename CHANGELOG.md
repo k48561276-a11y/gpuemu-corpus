@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Analysis tables report 95% confidence intervals with `--ci` (Wilson per op, cluster bootstrap across ops) (#26).
+- Export the corpus as KernelBench-format problems, so other harnesses can score their oracles on it: `python -m gpuemu_corpus.export kernelbench`, extra `kernelbench`, [`docs/kernelbench.md`](docs/kernelbench.md) (#37).
 
 ## [0.1.1] - 2026-12-24
 

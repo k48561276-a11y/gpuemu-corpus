@@ -32,12 +32,26 @@ dev = [
 ptx = [
     "triton==3.9.0; sys_platform == 'linux' and python_version >= '3.11'",
 ]
+# `python -m gpuemu_corpus.export kernelbench` writes files without torch;
+# loading them (tests/test_export_kernelbench.py, KernelBench itself) needs
+# torch. The lock resolves the CPU build (see [tool.uv.sources]).
+kernelbench = [
+    "torch>=2.2",
+]
 
 [project.urls]
 Homepage = "https://github.com/skelf-labs/gpuemu-corpus"
 Documentation = "https://github.com/skelf-labs/gpuemu-corpus#readme"
 Research = "https://arxiv.org/abs/2606.20128"
 gpuemu = "https://github.com/skelf-labs/gpuemu"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.setuptools.packages.find]
 include = ["gpuemu_corpus*"]
