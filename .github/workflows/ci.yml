@@ -79,7 +79,7 @@ jobs:
         run: cargo build --release --locked -p gpuemu-ptx --example ptx_run
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install dependencies (locked, with triton)
-        run: uv sync --locked --extra ptx --python 3.12
+        run: uv sync --locked --extra ptx --extra dev --python 3.12
       - name: Reproduce results/cpu-local
         run: |
           uv run --no-sync python drivers/p1_llm_kernels.py --run-id cpu-local \
@@ -95,3 +95,4 @@ jobs:
             --out "$RUNNER_TEMP/cpu-ptx" --corpus gpuemu_corpus/data --oracle ptx \
             --iters 30 --seed 0 --dtypes float32
           uv run --no-sync python scripts/check_receipts.py "$RUNNER_TEMP/cpu-ptx" results/cpu-ptx
+          uv run --no-sync pytest -v tests/test_ptx_controls.py

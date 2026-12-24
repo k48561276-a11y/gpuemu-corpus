@@ -3,7 +3,7 @@
   "input_names": ["input"], "reference": "relu_triton/ref_fp64.py",
   "kernel": "relu_triton/kernel.py", "dtypes": ["float32", "float16"],
   "tolerances": {"float32": 1e-5, "float16": 1e-3}, "requires_gpu": true,
-  "notes": "Correct Triton ReLU. Control.", "op_schema": {
+  "notes": "Correct Triton ReLU. Control. NaN inputs propagate as in the fp64 reference.", "op_schema": {
     "name": "elementwise",
     "dims": [
       {"name": "B", "candidates": [1, 2, 8]},
