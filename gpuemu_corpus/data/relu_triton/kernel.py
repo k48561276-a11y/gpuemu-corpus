@@ -23,7 +23,8 @@ if _TRITON_OK:
         offsets = pid * BLOCK + tl.arange(0, BLOCK)
         mask = offsets < n_elements
         x = tl.load(in_ptr + offsets, mask=mask, other=0.0)
-        y = tl.where(x > 0.0, x, 0.0)
+        # NaN is unordered, so it takes the x branch just like np.maximum.
+        y = tl.where(x <= 0.0, 0.0, x)
         tl.store(out_ptr + offsets, y, mask=mask)
 
 

@@ -55,6 +55,7 @@ argparse). A kernel that fails validation is a result, not an error.
 `results.jsonl`, one JSON object per case. Drivers fill the fields that apply:
 `run_id, paper, kernel, source, benchmark_verdict, iteration, seed, dtype, layout, shape,
 input_shapes, passed, failure_kind, max_abs_err, max_rel_err, max_ulp, error_stats, oracle`.
+Elementwise controls must propagate NaN inputs like their fp64 references.
 `failure_kind` is `null`, `tolerance`, `nan`, `inf`, `shape` or `exception`.
 `error_stats` has `count, num_exceeding, max_abs, mean_abs, p50_abs, p90_abs, p99_abs,
 max_rel, mean_rel, max_ulp, mean_ulp`.
