@@ -1,7 +1,7 @@
 """MkDocs hook: serve the repository's own Markdown (README, docs/, CLAIMS, ...) as site pages.
 
-Several pages in documentation/docs/ are symlinks to files elsewhere in the repository, so
-their relative links are written for GitHub. This hook rewrites each relative link against
+Several pages are files elsewhere in the repository (see PAGES), so their relative links are
+written for GitHub. This hook rewrites each relative link against
 the file's real location: a link to another file that is also a site page becomes a link to
 that page, and a link to anything else (code, benchmark results, LICENSE) becomes an
 absolute GitHub link. It also drops the README's centred <div> wrapper (Markdown inside raw
@@ -14,8 +14,36 @@ import os
 import posixpath
 import re
 
+from mkdocs.structure.files import File
+
 REPO = "https://github.com/skelf-labs/gpuemu-corpus"
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), ".."))
+
+# Site path -> repository file or folder it is served from. The files stay where they are
+# (one source each); on_files adds them to the build, so documentation/docs/ holds only
+# the pages written for the site.
+PAGES = {
+    "changelog.md": "CHANGELOG.md",
+    "claims.md": "CLAIMS.md",
+    "contract.md": "docs/CONTRACT.md",
+    "index.md": "README.md",
+    "kernelbench.md": "docs/kernelbench.md",
+    "security.md": "SECURITY.md",
+}
+
+
+def on_files(files, config, **kwargs):
+    for dest, src in PAGES.items():
+        real = os.path.join(ROOT, src)
+        if os.path.isdir(real):
+            for dirpath, _, names in os.walk(real):
+                for name in sorted(names):
+                    path = os.path.join(dirpath, name)
+                    sub = os.path.relpath(path, real).replace(os.sep, "/")
+                    files.append(File.generated(config, f"{dest}/{sub}", abs_src_path=path))
+        else:
+            files.append(File.generated(config, dest, abs_src_path=real))
+    return files
 
 # Markdown inline links and images: [text](target) / ![alt](target), target without spaces.
 LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")

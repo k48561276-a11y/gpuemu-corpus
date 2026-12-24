@@ -5,7 +5,7 @@ The `gpuemu_corpus` Python package: load the bundled corpus, write a
 formats. Generated from the docstrings in
 [`gpuemu_corpus/`](https://github.com/skelf-labs/gpuemu-corpus/tree/main/gpuemu_corpus).
 The experiment drivers and analysis scripts are command-line tools, not part of
-this API; see the [driver contract](contract.md).
+this API; see the [driver contract](../../docs/CONTRACT.md).
 
 ## gpuemu_corpus
 

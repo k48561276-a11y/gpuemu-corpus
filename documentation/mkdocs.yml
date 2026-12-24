@@ -5,7 +5,7 @@ copyright: A Skelf Labs project · Scotland, UK
 
 repo_name: skelf-labs/gpuemu-corpus
 repo_url: https://github.com/skelf-labs/gpuemu-corpus
-# Most pages are symlinks to the repository's own Markdown; hooks.py points
+# Most pages are the repository's own Markdown, added by hooks.py, which points
 # "Edit this page" at the real file.
 edit_uri: edit/main/documentation/docs/
 
