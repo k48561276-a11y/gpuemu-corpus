@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The `Documentation` project URL in `pyproject.toml` points to this repository's README instead of the old documentation host (the corpus has no separate docs site; gpuemu's docs are at https://skelf-labs.github.io/gpuemu/).
+- The `Documentation` project URL in `pyproject.toml` points to the docs site, https://skelf-labs.github.io/gpuemu-corpus/, instead of the old documentation host.
+- CITATION.cff gains `date-released` (v0.1.1) and `url` (the docs site); the README ends with a "More from Skelf Labs" section.
 
 ### Added
 
+- Docs site at https://skelf-labs.github.io/gpuemu-corpus/ (MkDocs Material, `documentation/`, deployed by `.github/workflows/docs.yml`; `mkdocs build --strict` on every pull request): the README, driver contract, KernelBench export, claims ledger and changelog, plus an API reference for `gpuemu_corpus` generated with mkdocstrings.
 - Analysis tables report 95% confidence intervals with `--ci` (Wilson per op, cluster bootstrap across ops) (#26).
 - Export the corpus as KernelBench-format problems, so other harnesses can score their oracles on it: `python -m gpuemu_corpus.export kernelbench`, extra `kernelbench`, [`docs/kernelbench.md`](docs/kernelbench.md) (#37).
 

@@ -3,6 +3,7 @@
 [![CI](https://github.com/skelf-labs/gpuemu-corpus/actions/workflows/ci.yml/badge.svg)](https://github.com/skelf-labs/gpuemu-corpus/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/skelf-labs/gpuemu-corpus)](https://github.com/skelf-labs/gpuemu-corpus/releases/latest)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+[![docs](https://github.com/skelf-labs/gpuemu-corpus/actions/workflows/docs.yml/badge.svg)](https://skelf-labs.github.io/gpuemu-corpus/)
 
 Test any GPU-kernel correctness check against 10 seeded LLM-style kernel bugs and 16
 correct controls, and regenerate the tables behind the four gpuemu papers.
@@ -12,7 +13,7 @@ scripts, and the receipts for the published numbers. It is the companion dataset
 [gpuemu](https://github.com/skelf-labs/gpuemu), a public release from
 [Skelf Labs](https://github.com/skelf-labs).
 
-**Integrations:** [gpuemu](https://github.com/skelf-labs/gpuemu) (CI re-runs its CPU verdicts on every push); a KernelBench-format export is open as [#37](https://github.com/skelf-labs/gpuemu-corpus/issues/37). **Contribute:** [GPU kernel engineer](https://github.com/orgs/skelf-labs/discussions/18) or [research and evaluation engineer](https://github.com/orgs/skelf-labs/discussions/23) track · [good first issues](https://github.com/skelf-labs/gpuemu-corpus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
+**Docs:** [skelf-labs.github.io/gpuemu-corpus](https://skelf-labs.github.io/gpuemu-corpus/) · **Integrations:** [gpuemu](https://github.com/skelf-labs/gpuemu) (CI re-runs its CPU verdicts on every push); a KernelBench-format export is open as [#37](https://github.com/skelf-labs/gpuemu-corpus/issues/37). **Contribute:** [GPU kernel engineer](https://github.com/orgs/skelf-labs/discussions/18) or [research and evaluation engineer](https://github.com/orgs/skelf-labs/discussions/23) track · [good first issues](https://github.com/skelf-labs/gpuemu-corpus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
 
 ## Headline result
 
@@ -229,6 +230,13 @@ The release workflow publishes a GitHub Release with that changelog section as i
 
 Dual-licensed under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE) at
 your option.
+
+## More from Skelf Labs
+
+- [gpuemu](https://github.com/skelf-labs/gpuemu) ([docs](https://skelf-labs.github.io/gpuemu/)): a GPU-less correctness oracle that catches silently-wrong deep-learning kernels before production.
+- [opsgym](https://github.com/skelf-labs/opsgym) ([docs](https://skelf-labs.github.io/opsgym/)): procedural operations-research tasks with exact, solver-checked verifiers for RL and evaluation.
+- [smid](https://github.com/skelf-labs/smid) ([docs](https://skelf-labs.github.io/smid/)): compiles one fixed LLM deployment into an immutable .smid bundle and measures it against tuned vLLM.
+- Questions, ideas and show-and-tell: [Skelf Labs discussions](https://github.com/orgs/skelf-labs/discussions)
 
 ---
 

@@ -42,7 +42,7 @@ kernelbench = [
 
 [project.urls]
 Homepage = "https://github.com/skelf-labs/gpuemu-corpus"
-Documentation = "https://github.com/skelf-labs/gpuemu-corpus#readme"
+Documentation = "https://skelf-labs.github.io/gpuemu-corpus/"
 Research = "https://arxiv.org/abs/2606.20128"
 gpuemu = "https://github.com/skelf-labs/gpuemu"
 
